@@ -1,0 +1,13 @@
+def normalise_event(event):
+    """
+    Convert an event into a standard format.
+    """
+
+    return {
+        "timestamp": event.get("timestamp"),
+        "event_id": event.get("event_id"),
+        "user": event.get("user", "Unknown"),
+        "host": event.get("host", "Unknown"),
+        "source_ip": event.get("source_ip", "Unknown"),
+        "event_type": event.get("event_type", "Unknown")
+    }

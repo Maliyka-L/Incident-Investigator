@@ -1,4 +1,5 @@
 from parser.json_loader import load_json_events
+from parser.normaliser import normalise_event
 
 
 def main():
@@ -8,12 +9,19 @@ def main():
 
     print(f"Loaded {len(events)} events\n")
 
+    normalised_events = []
+
     for event in events:
+        normalised_events.append(
+            normalise_event(event)
+        )
+
+    for event in normalised_events:
         print(
-            f"Time: {event['timestamp']} | "
-            f"Event ID: {event['event_id']} | "
-            f"User: {event['user']} | "
-            f"Host: {event['host']}"
+            f"{event['timestamp']} | "
+            f"{event['event_type']} | "
+            f"{event['user']} | "
+            f"{event['host']}"
         )
 
 
