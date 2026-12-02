@@ -1,0 +1,16 @@
+[
+    {
+        "timestamp": "2026-11-01T09:15:00",
+        "event_id": 4625,
+        "user": "Administrator",
+        "host": "WORKSTATION01",
+        "source_ip": "192.168.1.10"
+    },
+    {
+        "timestamp": "2026-11-01T09:18:00",
+        "event_id": 4624,
+        "user": "Administrator",
+        "host": "WORKSTATION01",
+        "source_ip": "192.168.1.10"
+    }
+]
