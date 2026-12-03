@@ -1,5 +1,6 @@
 from parser.json_loader import load_json_events
 from parser.normaliser import normalise_event
+from parser.statistics import get_event_id_counts
 
 
 def main():
@@ -7,21 +8,24 @@ def main():
         "data/samples/sample_events.json"
     )
 
-    print(f"Loaded {len(events)} events\n")
+    normalised_events = [
+        normalise_event(event)
+        for event in events
+    ]
 
-    normalised_events = []
+    print(f"Loaded {len(normalised_events)} events\n")
 
-    for event in events:
-        normalised_events.append(
-            normalise_event(event)
-        )
+    event_counts = get_event_id_counts(
+        normalised_events
+    )
 
-    for event in normalised_events:
+    print("Event ID Statistics")
+    print("-" * 20)
+
+    for event_id, count in event_counts.items():
         print(
-            f"{event['timestamp']} | "
-            f"{event['event_type']} | "
-            f"{event['user']} | "
-            f"{event['host']}"
+            f"Event ID {event_id}: "
+            f"{count} occurrence(s)"
         )
 
 
