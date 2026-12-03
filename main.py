@@ -1,7 +1,11 @@
 from parser.json_loader import load_json_events
 from parser.normaliser import normalise_event
 from parser.statistics import get_event_id_counts
-
+from parser.statistics import (
+    get_event_id_counts,
+    get_top_users,
+    get_top_hosts
+)
 
 def main():
     events = load_json_events(
@@ -28,6 +32,17 @@ def main():
             f"{count} occurrence(s)"
         )
 
+    print("\nTop Users")
+    print("-" * 20)
+
+    for user, count in get_top_users(normalised_events).items():
+        print(f"{user}: {count}")
+
+    print("\nTop Hosts")
+    print("-" * 20)
+
+    for host, count in get_top_hosts(normalised_events).items():
+        print(f"{host}: {count}")
 
 if __name__ == "__main__":
     main()

@@ -22,5 +22,13 @@
         "host": "WORKSTATION01",
         "source_ip": "192.168.1.10",
         "event_type": "Successful Login"
+    },
+    {
+        "timestamp": "2026-11-01T09:30:00",
+        "event_id": 4624,
+        "user": "John",
+        "host": "SERVER01",
+        "source_ip": "192.168.1.25",
+        "event_type": "Successful Login"
     }
 ]
