@@ -15,6 +15,16 @@
         "source_ip": "192.168.1.10",
         "event_type": "Failed Login"
     },
+
+    {
+        "timestamp": "2026-11-01T09:17:00",
+        "event_id": 4625,
+        "user": "Administrator",
+        "host": "WORKSTATION01",
+        "source_ip": "192.168.1.10",
+        "event_type": "Failed Login"
+    },
+
     {
         "timestamp": "2026-11-01T09:18:00",
         "event_id": 4624,

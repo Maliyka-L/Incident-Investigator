@@ -6,6 +6,7 @@ from parser.statistics import (
     get_top_users,
     get_top_hosts
 )
+from detections.brute_force import detect_brute_force
 
 def main():
     events = load_json_events(
@@ -16,6 +17,7 @@ def main():
         normalise_event(event)
         for event in events
     ]
+    alerts = detect_brute_force(normalised_events)
 
     print(f"Loaded {len(normalised_events)} events\n")
 
@@ -43,6 +45,18 @@ def main():
 
     for host, count in get_top_hosts(normalised_events).items():
         print(f"{host}: {count}")
+
+    print("\nAlerts")
+    print("-" * 20)
+
+    for alert in alerts:
+        print(
+            f"[{alert['severity']}] "
+            f"{alert['type']} | "
+            f"User: {alert['user']} | "
+            f"Failed Logins: {alert['count']} | "
+            f"MITRE: {alert['mitre']}"
+    )
 
 if __name__ == "__main__":
     main()
