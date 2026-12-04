@@ -7,6 +7,7 @@ from parser.statistics import (
     get_top_hosts
 )
 from detections.brute_force import detect_brute_force
+from detections.login_after_bruteforce import detect_login_after_bruteforce
 
 def main():
     events = load_json_events(
@@ -18,6 +19,11 @@ def main():
         for event in events
     ]
     alerts = detect_brute_force(normalised_events)
+    alerts.extend(
+    detect_login_after_bruteforce(
+        normalised_events
+    )
+    )
 
     print(f"Loaded {len(normalised_events)} events\n")
 

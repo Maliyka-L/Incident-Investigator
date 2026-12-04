@@ -1,0 +1,35 @@
+def detect_login_after_bruteforce(events, threshold=3):
+    alerts = []
+
+    users = {}
+
+    for event in events:
+        user = event["user"]
+
+        if user not in users:
+            users[user] = []
+
+        users[user].append(event)
+
+    for user, user_events in users.items():
+        failed_logins = sum(
+            1
+            for event in user_events
+            if event["event_id"] == 4625
+        )
+
+        successful_login = any(
+            event["event_id"] == 4624
+            for event in user_events
+        )
+
+        if failed_logins >= threshold and successful_login:
+            alerts.append({
+                "type": "Login After Brute Force",
+                "user": user,
+                "count": failed_logins,
+                "mitre": "T1078",
+                "severity": "HIGH"
+            })
+
+    return alerts
