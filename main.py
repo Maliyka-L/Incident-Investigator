@@ -8,6 +8,7 @@ from parser.statistics import (
 )
 from detections.brute_force import detect_brute_force
 from detections.login_after_bruteforce import detect_login_after_bruteforce
+from detections.new_user_account import detect_new_user_account
 
 def main():
     events = load_json_events(
@@ -19,10 +20,18 @@ def main():
         for event in events
     ]
     alerts = detect_brute_force(normalised_events)
+    alerts = detect_brute_force(normalised_events)
+
     alerts.extend(
-    detect_login_after_bruteforce(
-        normalised_events
+        detect_login_after_bruteforce(
+            normalised_events
+        )
     )
+
+    alerts.extend(
+        detect_new_user_account(
+            normalised_events
+        )
     )
 
     print(f"Loaded {len(normalised_events)} events\n")
@@ -60,9 +69,8 @@ def main():
             f"[{alert['severity']}] "
             f"{alert['type']} | "
             f"User: {alert['user']} | "
-            f"Failed Logins: {alert['count']} | "
             f"MITRE: {alert['mitre']}"
-    )
+        )
 
 if __name__ == "__main__":
     main()
