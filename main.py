@@ -1,14 +1,19 @@
 from parser.json_loader import load_json_events
 from parser.normaliser import normalise_event
-from parser.statistics import get_event_id_counts
+
 from parser.statistics import (
     get_event_id_counts,
     get_top_users,
     get_top_hosts
 )
+
 from detections.brute_force import detect_brute_force
 from detections.login_after_bruteforce import detect_login_after_bruteforce
 from detections.new_user_account import detect_new_user_account
+from detections.admin_group_addition import (
+    detect_admin_group_addition
+)
+
 
 def main():
     events = load_json_events(
@@ -19,8 +24,10 @@ def main():
         normalise_event(event)
         for event in events
     ]
-    alerts = detect_brute_force(normalised_events)
-    alerts = detect_brute_force(normalised_events)
+
+    alerts = detect_brute_force(
+        normalised_events
+    )
 
     alerts.extend(
         detect_login_after_bruteforce(
@@ -30,6 +37,12 @@ def main():
 
     alerts.extend(
         detect_new_user_account(
+            normalised_events
+        )
+    )
+
+    alerts.extend(
+        detect_admin_group_addition(
             normalised_events
         )
     )
@@ -52,13 +65,17 @@ def main():
     print("\nTop Users")
     print("-" * 20)
 
-    for user, count in get_top_users(normalised_events).items():
+    for user, count in get_top_users(
+        normalised_events
+    ).items():
         print(f"{user}: {count}")
 
     print("\nTop Hosts")
     print("-" * 20)
 
-    for host, count in get_top_hosts(normalised_events).items():
+    for host, count in get_top_hosts(
+        normalised_events
+    ).items():
         print(f"{host}: {count}")
 
     print("\nAlerts")
@@ -71,6 +88,7 @@ def main():
             f"User: {alert['user']} | "
             f"MITRE: {alert['mitre']}"
         )
+
 
 if __name__ == "__main__":
     main()

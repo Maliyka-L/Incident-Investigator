@@ -49,5 +49,14 @@
         "host": "WORKSTATION01",
         "source_ip": "192.168.1.10",
         "event_type": "User Account Created"
+    },
+
+    {
+    "timestamp": "2026-11-01T10:05:00",
+    "event_id": 4732,
+    "user": "backup_admin",
+    "host": "WORKSTATION01",
+    "source_ip": "192.168.1.10",
+    "event_type": "User Added To Administrators Group"
     }
 ]
