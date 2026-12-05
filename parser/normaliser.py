@@ -11,5 +11,6 @@ def normalise_event(event):
     "source_ip": event.get("source_ip", "Unknown"),
     "event_type": event.get("event_type", "Unknown"),
     "process": event.get("process", "Unknown"),
+    "parent_process": event.get("parent_process", "Unknown"),
     "command_line": event.get("command_line", "")
-    }
+}

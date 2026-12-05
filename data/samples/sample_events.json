@@ -69,5 +69,16 @@
     "event_type": "Process Creation",
     "process": "powershell.exe",
     "command_line": "powershell.exe -enc SQBFAFgA"
+    },
+
+    {
+    "timestamp": "2026-11-01T10:20:00",
+    "event_id": 4688,
+    "user": "backup_admin",
+    "host": "WORKSTATION01",
+    "source_ip": "192.168.1.10",
+    "event_type": "Process Creation",
+    "parent_process": "WINWORD.EXE",
+    "process": "cmd.exe"
     }
 ]

@@ -16,6 +16,9 @@ from detections.admin_group_addition import (
 from detections.suspicious_powershell import (
     detect_suspicious_powershell
 )
+from detections.office_shell_spawn import (
+    detect_office_shell_spawn
+)
 
 def main():
     events = load_json_events(
@@ -51,6 +54,12 @@ def main():
 
     alerts.extend(
         detect_suspicious_powershell(
+            normalised_events
+        )
+    )
+
+    alerts.extend(
+        detect_office_shell_spawn(
             normalised_events
         )
     )
