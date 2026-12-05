@@ -58,5 +58,16 @@
     "host": "WORKSTATION01",
     "source_ip": "192.168.1.10",
     "event_type": "User Added To Administrators Group"
+    },
+
+    {
+    "timestamp": "2026-11-01T10:15:00",
+    "event_id": 4688,
+    "user": "backup_admin",
+    "host": "WORKSTATION01",
+    "source_ip": "192.168.1.10",
+    "event_type": "Process Creation",
+    "process": "powershell.exe",
+    "command_line": "powershell.exe -enc SQBFAFgA"
     }
 ]

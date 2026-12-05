@@ -4,10 +4,12 @@ def normalise_event(event):
     """
 
     return {
-        "timestamp": event.get("timestamp"),
-        "event_id": event.get("event_id"),
-        "user": event.get("user", "Unknown"),
-        "host": event.get("host", "Unknown"),
-        "source_ip": event.get("source_ip", "Unknown"),
-        "event_type": event.get("event_type", "Unknown")
+    "timestamp": event.get("timestamp"),
+    "event_id": event.get("event_id"),
+    "user": event.get("user", "Unknown"),
+    "host": event.get("host", "Unknown"),
+    "source_ip": event.get("source_ip", "Unknown"),
+    "event_type": event.get("event_type", "Unknown"),
+    "process": event.get("process", "Unknown"),
+    "command_line": event.get("command_line", "")
     }

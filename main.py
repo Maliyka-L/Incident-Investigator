@@ -13,7 +13,9 @@ from detections.new_user_account import detect_new_user_account
 from detections.admin_group_addition import (
     detect_admin_group_addition
 )
-
+from detections.suspicious_powershell import (
+    detect_suspicious_powershell
+)
 
 def main():
     events = load_json_events(
@@ -43,6 +45,12 @@ def main():
 
     alerts.extend(
         detect_admin_group_addition(
+            normalised_events
+        )
+    )
+
+    alerts.extend(
+        detect_suspicious_powershell(
             normalised_events
         )
     )
