@@ -19,6 +19,9 @@ from detections.suspicious_powershell import (
 from detections.office_shell_spawn import (
     detect_office_shell_spawn
 )
+from detections.service_installation import (
+    detect_service_installation
+)
 
 def main():
     events = load_json_events(
@@ -64,6 +67,12 @@ def main():
         )
     )
 
+    alerts.extend(
+        detect_service_installation(
+            normalised_events
+        )
+    )
+
     print(f"Loaded {len(normalised_events)} events\n")
 
     event_counts = get_event_id_counts(
@@ -99,12 +108,19 @@ def main():
     print("-" * 20)
 
     for alert in alerts:
-        print(
+        output = (
             f"[{alert['severity']}] "
             f"{alert['type']} | "
             f"User: {alert['user']} | "
             f"MITRE: {alert['mitre']}"
+    )
+
+    if "service" in alert:
+        output += (
+            f" | Service: {alert['service']}"
         )
+
+    print(output)
 
 
 if __name__ == "__main__":
