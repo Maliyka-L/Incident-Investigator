@@ -22,6 +22,9 @@ from detections.office_shell_spawn import (
 from detections.service_installation import (
     detect_service_installation
 )
+from detections.scheduled_task_creation import (
+    detect_scheduled_task_creation
+)
 
 def main():
     events = load_json_events(
@@ -73,6 +76,12 @@ def main():
         )
     )
 
+    alerts.extend(
+        detect_scheduled_task_creation(
+            normalised_events
+        )
+    )
+
     print(f"Loaded {len(normalised_events)} events\n")
 
     event_counts = get_event_id_counts(
@@ -108,6 +117,7 @@ def main():
     print("-" * 20)
 
     for alert in alerts:
+
         output = (
             f"[{alert['severity']}] "
             f"{alert['type']} | "
@@ -118,6 +128,11 @@ def main():
     if "service" in alert:
         output += (
             f" | Service: {alert['service']}"
+        )
+
+    if "task" in alert:
+        output += (
+            f" | Task: {alert['task']}"
         )
 
     print(output)
