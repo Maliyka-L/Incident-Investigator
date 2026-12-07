@@ -25,6 +25,9 @@ from detections.service_installation import (
 from detections.scheduled_task_creation import (
     detect_scheduled_task_creation
 )
+from detections.security_log_cleared import (
+    detect_security_log_cleared
+)
 
 def main():
     events = load_json_events(
@@ -78,6 +81,12 @@ def main():
 
     alerts.extend(
         detect_scheduled_task_creation(
+            normalised_events
+        )
+    )
+
+    alerts.extend(
+        detect_security_log_cleared(
             normalised_events
         )
     )

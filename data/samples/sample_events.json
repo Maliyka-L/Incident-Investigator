@@ -100,5 +100,14 @@
     "source_ip": "192.168.1.10",
     "event_type": "Scheduled Task Created",
     "task_name": "MaliciousBackupTask"
+    },
+
+    {
+    "timestamp": "2026-11-01T10:40:00",
+    "event_id": 1102,
+    "user": "backup_admin",
+    "host": "WORKSTATION01",
+    "source_ip": "192.168.1.10",
+    "event_type": "Security Log Cleared"
     }
 ]

@@ -14,5 +14,6 @@ def normalise_event(event):
     "parent_process": event.get("parent_process", "Unknown"),
     "command_line": event.get("command_line", ""),
     "service_name": event.get("service_name", "Unknown"),
+    "task_name": event.get("task_name", "Unknown"),
     "task_name": event.get("task_name", "Unknown")
 }
