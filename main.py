@@ -28,6 +28,9 @@ from detections.scheduled_task_creation import (
 from detections.security_log_cleared import (
     detect_security_log_cleared
 )
+from detections.credential_dumping import (
+    detect_credential_dumping
+)
 
 def main():
     events = load_json_events(
@@ -87,6 +90,12 @@ def main():
 
     alerts.extend(
         detect_security_log_cleared(
+            normalised_events
+        )
+    )
+
+    alerts.extend(
+        detect_credential_dumping(
             normalised_events
         )
     )

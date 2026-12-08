@@ -109,5 +109,15 @@
     "host": "WORKSTATION01",
     "source_ip": "192.168.1.10",
     "event_type": "Security Log Cleared"
+    },
+
+    {
+    "timestamp": "2026-11-01T10:45:00",
+    "event_id": 10,
+    "user": "backup_admin",
+    "host": "WORKSTATION01",
+    "source_ip": "192.168.1.10",
+    "event_type": "Process Access",
+    "target_process": "lsass.exe"
     }
 ]
