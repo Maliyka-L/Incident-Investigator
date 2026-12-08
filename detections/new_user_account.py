@@ -1,3 +1,7 @@
+from detections.mitre_mapping import (
+    MITRE_MAPPINGS
+)
+
 def detect_new_user_account(events):
     alerts = []
 
@@ -6,7 +10,9 @@ def detect_new_user_account(events):
             alerts.append({
                 "type": "New User Account Created",
                 "user": event["user"],
-                "mitre": "T1136",
+                "mitre": MITRE_MAPPINGS[
+                    "New User Account Created"
+                ],
                 "severity": "MEDIUM"
             })
 

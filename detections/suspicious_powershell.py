@@ -1,3 +1,7 @@
+from detections.mitre_mapping import (
+    MITRE_MAPPINGS
+)
+
 def detect_suspicious_powershell(events):
     alerts = []
 
@@ -15,7 +19,9 @@ def detect_suspicious_powershell(events):
             alerts.append({
                 "type": "Suspicious PowerShell",
                 "user": event["user"],
-                "mitre": "T1059.001",
+                "mitre": MITRE_MAPPINGS[
+                    "Suspicious PowerShell"
+                ],
                 "severity": "HIGH"
             })
 

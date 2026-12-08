@@ -1,3 +1,7 @@
+from detections.mitre_mapping import (
+    MITRE_MAPPINGS
+)
+
 def detect_login_after_bruteforce(events, threshold=3):
     alerts = []
 
@@ -28,7 +32,9 @@ def detect_login_after_bruteforce(events, threshold=3):
                 "type": "Login After Brute Force",
                 "user": user,
                 "count": failed_logins,
-                "mitre": "T1078",
+                "mitre": MITRE_MAPPINGS[
+                    "Login After Brute Force"
+                ],
                 "severity": "HIGH"
             })
 

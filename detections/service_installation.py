@@ -1,3 +1,7 @@
+from detections.mitre_mapping import (
+    MITRE_MAPPINGS
+)
+
 def detect_service_installation(events):
     alerts = []
 
@@ -7,7 +11,9 @@ def detect_service_installation(events):
                 "type": "New Service Installed",
                 "user": event["user"],
                 "service": event["service_name"],
-                "mitre": "T1543.003",
+                "mitre": MITRE_MAPPINGS[
+                    "New Service Installed"
+                ],
                 "severity": "HIGH"
             })
 

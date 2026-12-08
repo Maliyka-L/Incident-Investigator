@@ -1,3 +1,7 @@
+from detections.mitre_mapping import (
+    MITRE_MAPPINGS
+)
+
 def detect_security_log_cleared(events):
     alerts = []
 
@@ -6,7 +10,9 @@ def detect_security_log_cleared(events):
             alerts.append({
                 "type": "Security Log Cleared",
                 "user": event["user"],
-                "mitre": "T1070.001",
+                "mitre": MITRE_MAPPINGS[
+                    "Security Log Cleared"
+                ],
                 "severity": "CRITICAL"
             })
 
