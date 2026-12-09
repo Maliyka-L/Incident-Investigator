@@ -1,3 +1,5 @@
+from asyncio import events
+
 from parser.json_loader import load_json_events
 from parser.normaliser import normalise_event
 
@@ -31,6 +33,9 @@ from detections.security_log_cleared import (
 from detections.credential_dumping import (
     detect_credential_dumping
 )
+from timeline.timeline_builder import (
+    build_timeline
+)
 
 def main():
     events = load_json_events(
@@ -42,6 +47,9 @@ def main():
         for event in events
     ]
 
+    timeline = build_timeline(
+        normalised_events
+    )
     alerts = detect_brute_force(
         normalised_events
     )
@@ -98,6 +106,16 @@ def main():
         detect_credential_dumping(
             normalised_events
         )
+    )
+
+    print("\nTimeline")
+    print("-" * 20)
+
+    for event in timeline:
+        print(
+            f"{event['timestamp']} | "
+            f"{event['event_type']} | "
+            f"{event['user']}"
     )
 
     print(f"Loaded {len(normalised_events)} events\n")
