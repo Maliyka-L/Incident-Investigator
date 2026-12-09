@@ -1,6 +1,9 @@
 from detections.mitre_mapping import (
     MITRE_MAPPINGS
 )
+from detections.severity import (
+    SEVERITY_LEVELS
+)
 
 def detect_credential_dumping(events):
     alerts = []
@@ -22,7 +25,9 @@ def detect_credential_dumping(events):
                 "mitre": MITRE_MAPPINGS[
                     "Credential Dumping Activity"
                 ],
-                "severity": "CRITICAL"
+                "severity": SEVERITY_LEVELS[
+                    "Credential Dumping Activity"
+                ]
             })
 
     return alerts

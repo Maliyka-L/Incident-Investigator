@@ -1,6 +1,9 @@
 from detections.mitre_mapping import (
     MITRE_MAPPINGS
 )
+from detections.severity import (
+    SEVERITY_LEVELS
+)
 
 def detect_service_installation(events):
     alerts = []
@@ -14,7 +17,9 @@ def detect_service_installation(events):
                 "mitre": MITRE_MAPPINGS[
                     "New Service Installed"
                 ],
-                "severity": "HIGH"
+                "severity": SEVERITY_LEVELS[
+                    "New Service Installed"
+                ]
             })
 
     return alerts

@@ -1,6 +1,9 @@
 from detections.mitre_mapping import (
     MITRE_MAPPINGS
 )
+from detections.severity import (
+    SEVERITY_LEVELS
+)
 
 def detect_security_log_cleared(events):
     alerts = []
@@ -13,7 +16,9 @@ def detect_security_log_cleared(events):
                 "mitre": MITRE_MAPPINGS[
                     "Security Log Cleared"
                 ],
-                "severity": "CRITICAL"
+                "severity": SEVERITY_LEVELS[
+                    "Security Log Cleared"
+                ]
             })
 
     return alerts

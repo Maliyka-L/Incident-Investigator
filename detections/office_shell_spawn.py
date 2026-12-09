@@ -1,6 +1,9 @@
 from detections.mitre_mapping import (
     MITRE_MAPPINGS
 )
+from detections.severity import (
+    SEVERITY_LEVELS
+)
 
 def detect_office_shell_spawn(events):
     alerts = []
@@ -38,7 +41,9 @@ def detect_office_shell_spawn(events):
                 "mitre": MITRE_MAPPINGS[
                     "Office Application Spawned Shell"
                 ],
-                "severity": "HIGH"
+                "severity": SEVERITY_LEVELS[
+                    "Office Application Spawned Shell"
+                ]
             })
 
     return alerts

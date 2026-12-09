@@ -1,6 +1,9 @@
 from detections.mitre_mapping import (
     MITRE_MAPPINGS
 )
+from detections.severity import (
+    SEVERITY_LEVELS
+)
 
 def detect_scheduled_task_creation(events):
     alerts = []
@@ -14,7 +17,9 @@ def detect_scheduled_task_creation(events):
                 "mitre": MITRE_MAPPINGS[
                     "Scheduled Task Created"
                 ],
-                "severity": "HIGH"
+                "severity": SEVERITY_LEVELS[
+                    "Scheduled Task Created"
+                ]
             })
 
     return alerts

@@ -1,6 +1,9 @@
 from detections.mitre_mapping import (
     MITRE_MAPPINGS
 )
+from detections.severity import (
+    SEVERITY_LEVELS
+)
 
 def detect_admin_group_addition(events):
     alerts = []
@@ -13,7 +16,9 @@ def detect_admin_group_addition(events):
                 "mitre": MITRE_MAPPINGS[
                     "User Added To Administrators Group"
                 ],
-                "severity": "HIGH"
+                "severity": SEVERITY_LEVELS[
+                    "User Added To Administrators Group"
+                ]
             })
 
     return alerts

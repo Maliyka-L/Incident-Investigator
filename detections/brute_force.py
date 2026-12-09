@@ -2,6 +2,9 @@ from collections import Counter
 from detections.mitre_mapping import (
     MITRE_MAPPINGS
 )
+from detections.severity import (
+    SEVERITY_LEVELS
+)
 
 def detect_brute_force(events, threshold=3):
     failed_logins = [
@@ -26,7 +29,9 @@ def detect_brute_force(events, threshold=3):
                 "mitre": MITRE_MAPPINGS[
                     "Brute Force Login"
                 ],
-                "severity": "HIGH"
+                "severity": SEVERITY_LEVELS[
+                    "Brute Force Login"
+                ]
             })
 
     return alerts

@@ -1,6 +1,9 @@
 from detections.mitre_mapping import (
     MITRE_MAPPINGS
 )
+from detections.severity import (
+    SEVERITY_LEVELS
+)
 
 def detect_new_user_account(events):
     alerts = []
@@ -13,7 +16,9 @@ def detect_new_user_account(events):
                 "mitre": MITRE_MAPPINGS[
                     "New User Account Created"
                 ],
-                "severity": "MEDIUM"
+                "severity": SEVERITY_LEVELS[
+                    "New User Account Created"
+                ]
             })
 
     return alerts
