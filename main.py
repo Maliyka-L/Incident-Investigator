@@ -36,6 +36,10 @@ from detections.credential_dumping import (
 from timeline.timeline_builder import (
     build_timeline
 )
+from timeline.timeline_filter import (
+    filter_by_user,
+    filter_by_host
+)
 
 def main():
     events = load_json_events(
@@ -49,6 +53,15 @@ def main():
 
     timeline = build_timeline(
         normalised_events
+    )
+    user_timeline = filter_by_user(
+        timeline,
+        "backup_admin"
+    )
+
+    host_timeline = filter_by_host(
+        timeline,
+        "WORKSTATION01"
     )
     alerts = detect_brute_force(
         normalised_events
@@ -119,6 +132,25 @@ def main():
     )
 
     print(f"Loaded {len(normalised_events)} events\n")
+
+    print("\nTimeline For User: backup_admin")
+    print("-" * 30)
+
+    for event in user_timeline:
+        print(
+            f"{event['timestamp']} | "
+            f"{event['event_type']}"
+    )
+
+    print("\nTimeline For Host: WORKSTATION01")
+    print("-" * 30)
+
+    for event in host_timeline:
+        print(
+            f"{event['timestamp']} | "
+            f"{event['event_type']} | "
+            f"{event['user']}"
+    )
 
     event_counts = get_event_id_counts(
         normalised_events
