@@ -40,6 +40,9 @@ from timeline.timeline_filter import (
     filter_by_user,
     filter_by_host
 )
+from reports.csv_export import (
+    export_timeline_to_csv
+)
 
 def main():
     events = load_json_events(
@@ -54,6 +57,11 @@ def main():
     timeline = build_timeline(
         normalised_events
     )
+
+    export_timeline_to_csv(
+        timeline
+    )
+    
     user_timeline = filter_by_user(
         timeline,
         "backup_admin"
@@ -204,6 +212,10 @@ def main():
         )
 
     print(output)
+
+    print(
+    "\nTimeline exported to timeline.csv"
+    )
 
 
 if __name__ == "__main__":

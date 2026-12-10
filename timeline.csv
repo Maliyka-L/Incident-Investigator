@@ -1,0 +1,14 @@
+Timestamp,Event ID,Event Type,User,Host
+2026-11-01T09:15:00,4625,Failed Login,Administrator,WORKSTATION01
+2026-11-01T09:16:00,4625,Failed Login,Administrator,WORKSTATION01
+2026-11-01T09:17:00,4625,Failed Login,Administrator,WORKSTATION01
+2026-11-01T09:18:00,4624,Successful Login,Administrator,WORKSTATION01
+2026-11-01T09:30:00,4624,Successful Login,John,SERVER01
+2026-11-01T10:00:00,4720,User Account Created,backup_admin,WORKSTATION01
+2026-11-01T10:05:00,4732,User Added To Administrators Group,backup_admin,WORKSTATION01
+2026-11-01T10:15:00,4688,Process Creation,backup_admin,WORKSTATION01
+2026-11-01T10:20:00,4688,Process Creation,backup_admin,WORKSTATION01
+2026-11-01T10:25:00,7045,Service Installed,backup_admin,WORKSTATION01
+2026-11-01T10:30:00,4698,Scheduled Task Created,backup_admin,WORKSTATION01
+2026-11-01T10:40:00,1102,Security Log Cleared,backup_admin,WORKSTATION01
+2026-11-01T10:45:00,10,Process Access,backup_admin,WORKSTATION01
