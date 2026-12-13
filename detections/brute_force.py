@@ -18,6 +18,11 @@ def detect_brute_force(events, threshold=3):
         for event in failed_logins
     )
 
+    user_hosts = {}
+
+    for event in failed_logins:
+        user_hosts[event["user"]] = event["host"]
+
     alerts = []
 
     for user, count in user_counts.items():
@@ -25,6 +30,7 @@ def detect_brute_force(events, threshold=3):
             alerts.append({
                 "type": "Brute Force Login",
                 "user": user,
+                "host": user_hosts[user],
                 "count": count,
                 "mitre": MITRE_MAPPINGS[
                     "Brute Force Login"

@@ -38,6 +38,7 @@ def detect_office_shell_spawn(events):
             alerts.append({
                 "type": "Office Application Spawned Shell",
                 "user": event["user"],
+                "host": event["host"],
                 "mitre": MITRE_MAPPINGS[
                     "Office Application Spawned Shell"
                 ],

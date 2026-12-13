@@ -13,6 +13,7 @@ def detect_new_user_account(events):
             alerts.append({
                 "type": "New User Account Created",
                 "user": event["user"],
+                "host": event["host"],
                 "mitre": MITRE_MAPPINGS[
                     "New User Account Created"
                 ],

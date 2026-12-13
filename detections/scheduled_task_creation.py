@@ -13,6 +13,7 @@ def detect_scheduled_task_creation(events):
             alerts.append({
                 "type": "Scheduled Task Created",
                 "user": event["user"],
+                "host": event["host"],
                 "task": event["task_name"],
                 "mitre": MITRE_MAPPINGS[
                     "Scheduled Task Created"

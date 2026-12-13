@@ -13,6 +13,7 @@ def detect_service_installation(events):
             alerts.append({
                 "type": "New Service Installed",
                 "user": event["user"],
+                "host": event["host"],
                 "service": event["service_name"],
                 "mitre": MITRE_MAPPINGS[
                     "New Service Installed"

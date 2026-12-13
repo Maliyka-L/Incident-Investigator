@@ -22,6 +22,7 @@ def detect_suspicious_powershell(events):
             alerts.append({
                 "type": "Suspicious PowerShell",
                 "user": event["user"],
+                "host": event["host"],
                 "mitre": MITRE_MAPPINGS[
                     "Suspicious PowerShell"
                 ],

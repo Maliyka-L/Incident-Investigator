@@ -31,9 +31,16 @@ def detect_login_after_bruteforce(events, threshold=3):
         )
 
         if failed_logins >= threshold and successful_login:
+            login_host = next(
+                event["host"]
+                for event in user_events
+                if event["event_id"] == 4624
+            )
+
             alerts.append({
                 "type": "Login After Brute Force",
                 "user": user,
+                "host": login_host,
                 "count": failed_logins,
                 "mitre": MITRE_MAPPINGS[
                     "Login After Brute Force"

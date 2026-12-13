@@ -13,6 +13,7 @@ def detect_admin_group_addition(events):
             alerts.append({
                 "type": "User Added To Administrators Group",
                 "user": event["user"],
+                "host": event["host"],
                 "mitre": MITRE_MAPPINGS[
                     "User Added To Administrators Group"
                 ],

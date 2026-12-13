@@ -200,11 +200,6 @@ def main():
     print("-" * 20)
 
     for incident in incidents:
-
-        print(
-            f"\nUser: {incident['user']}"
-        )
-
         print(
             f"Alert Count: "
             f"{len(incident['alerts'])}"

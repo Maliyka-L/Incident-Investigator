@@ -22,6 +22,7 @@ def detect_credential_dumping(events):
             alerts.append({
                 "type": "Credential Dumping Activity",
                 "user": event["user"],
+                "host": event["host"],
                 "mitre": MITRE_MAPPINGS[
                     "Credential Dumping Activity"
                 ],
