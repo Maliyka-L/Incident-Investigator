@@ -1,5 +1,3 @@
-from asyncio import events
-
 from parser.json_loader import load_json_events
 from parser.normaliser import normalise_event
 
@@ -33,18 +31,27 @@ from detections.security_log_cleared import (
 from detections.credential_dumping import (
     detect_credential_dumping
 )
+
 from timeline.timeline_builder import (
     build_timeline
 )
+
 from timeline.timeline_filter import (
     filter_by_user,
     filter_by_host
 )
+
+from timeline.incident_grouping import (
+    group_incidents
+)
+
 from reports.csv_export import (
     export_timeline_to_csv
 )
 
+
 def main():
+
     events = load_json_events(
         "data/samples/sample_events.json"
     )
@@ -61,7 +68,7 @@ def main():
     export_timeline_to_csv(
         timeline
     )
-    
+
     user_timeline = filter_by_user(
         timeline,
         "backup_admin"
@@ -71,6 +78,7 @@ def main():
         timeline,
         "WORKSTATION01"
     )
+
     alerts = detect_brute_force(
         normalised_events
     )
@@ -129,36 +137,11 @@ def main():
         )
     )
 
-    print("\nTimeline")
-    print("-" * 20)
-
-    for event in timeline:
-        print(
-            f"{event['timestamp']} | "
-            f"{event['event_type']} | "
-            f"{event['user']}"
+    incidents = group_incidents(
+        alerts
     )
 
     print(f"Loaded {len(normalised_events)} events\n")
-
-    print("\nTimeline For User: backup_admin")
-    print("-" * 30)
-
-    for event in user_timeline:
-        print(
-            f"{event['timestamp']} | "
-            f"{event['event_type']}"
-    )
-
-    print("\nTimeline For Host: WORKSTATION01")
-    print("-" * 30)
-
-    for event in host_timeline:
-        print(
-            f"{event['timestamp']} | "
-            f"{event['event_type']} | "
-            f"{event['user']}"
-    )
 
     event_counts = get_event_id_counts(
         normalised_events
@@ -199,22 +182,70 @@ def main():
             f"{alert['type']} | "
             f"User: {alert['user']} | "
             f"MITRE: {alert['mitre']}"
-    )
-
-    if "service" in alert:
-        output += (
-            f" | Service: {alert['service']}"
         )
 
-    if "task" in alert:
-        output += (
-            f" | Task: {alert['task']}"
+        if "service" in alert:
+            output += (
+                f" | Service: {alert['service']}"
+            )
+
+        if "task" in alert:
+            output += (
+                f" | Task: {alert['task']}"
+            )
+
+        print(output)
+
+    print("\nIncidents")
+    print("-" * 20)
+
+    for incident in incidents:
+
+        print(
+            f"\nUser: {incident['user']}"
         )
 
-    print(output)
+        print(
+            f"Alert Count: "
+            f"{len(incident['alerts'])}"
+        )
+
+        for alert in incident["alerts"]:
+            print(
+                f" - {alert['type']}"
+            )
+
+    print("\nTimeline")
+    print("-" * 20)
+
+    for event in timeline:
+        print(
+            f"{event['timestamp']} | "
+            f"{event['event_type']} | "
+            f"{event['user']}"
+        )
+
+    print("\nTimeline For User: backup_admin")
+    print("-" * 30)
+
+    for event in user_timeline:
+        print(
+            f"{event['timestamp']} | "
+            f"{event['event_type']}"
+        )
+
+    print("\nTimeline For Host: WORKSTATION01")
+    print("-" * 30)
+
+    for event in host_timeline:
+        print(
+            f"{event['timestamp']} | "
+            f"{event['event_type']} | "
+            f"{event['user']}"
+        )
 
     print(
-    "\nTimeline exported to timeline.csv"
+        "\nTimeline exported to timeline.csv"
     )
 
 
