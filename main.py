@@ -42,7 +42,8 @@ from timeline.timeline_filter import (
 )
 
 from timeline.incident_grouping import (
-    group_incidents
+    group_incidents,
+    correlate_incidents
 )
 
 from reports.csv_export import (
@@ -141,6 +142,10 @@ def main():
         alerts
     )
 
+    correlated_incidents = correlate_incidents(
+        incidents
+    )
+
     print(f"Loaded {len(normalised_events)} events\n")
 
     event_counts = get_event_id_counts(
@@ -200,6 +205,17 @@ def main():
     print("-" * 20)
 
     for incident in incidents:
+
+        print(
+            f"\nHost: "
+            f"{incident['host']}"
+        )
+
+        print(
+            f"User: "
+            f"{incident['user']}"
+        )
+
         print(
             f"Alert Count: "
             f"{len(incident['alerts'])}"
@@ -208,6 +224,41 @@ def main():
         for alert in incident["alerts"]:
             print(
                 f" - {alert['type']}"
+            )
+
+    print("\nCorrelated Incidents")
+    print("-" * 20)
+
+    for number, incident in enumerate(
+        correlated_incidents,
+        start=1
+    ):
+
+        print(
+            f"\nIncident {number} "
+            f"[{incident['severity']}]"
+        )
+
+        print(
+            f"Users: "
+            f"{', '.join(incident['users'])}"
+        )
+
+        print(
+            f"Hosts: "
+            f"{', '.join(incident['hosts'])}"
+        )
+
+        print(
+            f"Alert Count: "
+            f"{len(incident['alerts'])}"
+        )
+
+        for alert in incident["alerts"]:
+            print(
+                f" - {alert['type']} "
+                f"({alert.get('user', 'Unknown')}"
+                f" on {alert.get('host', 'Unknown')})"
             )
 
     print("\nTimeline")
