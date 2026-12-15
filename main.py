@@ -50,6 +50,10 @@ from reports.markdown_report import (
     export_markdown_report
 )
 
+from reports.html_report import (
+    export_html_report
+)
+
 from reports.csv_export import (
     export_timeline_to_csv
 )
@@ -147,6 +151,10 @@ def main():
     )
 
     report_path = export_markdown_report(
+        incidents
+    )
+
+    html_report_path = export_html_report(
         incidents
     )
 
@@ -304,6 +312,10 @@ def main():
 
     print(
         f"Incident report exported to {report_path}"
+    )
+
+    print(
+        f"HTML report exported to {html_report_path}"
     )
 
 
