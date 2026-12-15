@@ -46,6 +46,10 @@ from timeline.incident_grouping import (
     correlate_incidents
 )
 
+from reports.markdown_report import (
+    export_markdown_report
+)
+
 from reports.csv_export import (
     export_timeline_to_csv
 )
@@ -140,6 +144,10 @@ def main():
 
     incidents = group_incidents(
         alerts
+    )
+
+    report_path = export_markdown_report(
+        incidents
     )
 
     correlated_incidents = correlate_incidents(
@@ -292,6 +300,10 @@ def main():
 
     print(
         "\nTimeline exported to timeline.csv"
+    )
+
+    print(
+        f"Incident report exported to {report_path}"
     )
 
 
