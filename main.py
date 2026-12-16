@@ -54,6 +54,10 @@ from reports.html_report import (
     export_html_report
 )
 
+from reports.executive_summary import (
+    build_executive_summary
+)
+
 from reports.csv_export import (
     export_timeline_to_csv
 )
@@ -150,12 +154,19 @@ def main():
         alerts
     )
 
+    summary = build_executive_summary(
+        incidents,
+        alerts
+    )
+
     report_path = export_markdown_report(
-        incidents
+        incidents,
+        summary=summary
     )
 
     html_report_path = export_html_report(
-        incidents
+        incidents,
+        summary=summary
     )
 
     correlated_incidents = correlate_incidents(
@@ -163,6 +174,11 @@ def main():
     )
 
     print(f"Loaded {len(normalised_events)} events\n")
+
+    print("Executive Summary")
+    print("-" * 20)
+    print(summary["overview"])
+    print()
 
     event_counts = get_event_id_counts(
         normalised_events

@@ -27,7 +27,30 @@ def get_alert_details(alert):
     return ", ".join(details)
 
 
-def build_markdown_report(incidents):
+def build_summary_lines(summary):
+
+    highest = summary["highest_severity"]
+
+    if summary["highest_severity_alerts"]:
+        highest += (
+            f" ({', '.join(summary['highest_severity_alerts'])})"
+        )
+
+    return [
+        "## Executive Summary",
+        "",
+        summary["overview"],
+        "",
+        f"- **Total Incidents:** {summary['total_incidents']}",
+        f"- **Total Alerts:** {summary['total_alerts']}",
+        f"- **Affected Hosts:** {', '.join(summary['affected_hosts']) or 'None'}",
+        f"- **Affected Users:** {', '.join(summary['affected_users']) or 'None'}",
+        f"- **Highest Severity:** {highest}",
+        ""
+    ]
+
+
+def build_markdown_report(incidents, summary=None):
 
     generated = datetime.now(
         timezone.utc
@@ -37,10 +60,18 @@ def build_markdown_report(incidents):
         "# Incident Report",
         "",
         f"Generated: {generated}",
-        "",
-        f"**Total Incidents:** {len(incidents)}",
         ""
     ]
+
+    if summary:
+        lines.extend(
+            build_summary_lines(summary)
+        )
+    else:
+        lines.extend([
+            f"**Total Incidents:** {len(incidents)}",
+            ""
+        ])
 
     for number, incident in enumerate(
         incidents,
@@ -81,7 +112,8 @@ def build_markdown_report(incidents):
 
 def export_markdown_report(
     incidents,
-    output_path="reports/incident_report.md"
+    output_path="reports/incident_report.md",
+    summary=None
 ):
 
     os.makedirs(
@@ -95,7 +127,10 @@ def export_markdown_report(
         encoding="utf-8"
     ) as file:
         file.write(
-            build_markdown_report(incidents)
+            build_markdown_report(
+                incidents,
+                summary
+            )
         )
 
     return output_path

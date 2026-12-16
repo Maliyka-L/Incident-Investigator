@@ -87,6 +87,34 @@ th {
 .severity-CRITICAL {
     background: #7b1e1e;
 }
+
+.severity-None {
+    background: #9aa5b1;
+}
+
+.stats {
+    display: flex;
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.stat {
+    flex: 1;
+    background: #f0f2f5;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.stat-label {
+    color: #616e7c;
+}
 """
 
 
@@ -142,11 +170,69 @@ def build_incident_card(number, incident):
 """
 
 
-def build_html_report(incidents):
+def build_summary_section(summary):
+
+    highest = escape(summary["highest_severity"])
+
+    highest_alerts = escape(
+        ", ".join(summary["highest_severity_alerts"])
+    ) or "-"
+
+    hosts = escape(
+        ", ".join(summary["affected_hosts"])
+    ) or "None"
+
+    users = escape(
+        ", ".join(summary["affected_users"])
+    ) or "None"
+
+    return f"""
+<div class="card summary">
+    <h2>Executive Summary</h2>
+    <p>{escape(summary['overview'])}</p>
+    <div class="stats">
+        <div class="stat">
+            <span class="stat-value">{summary['total_incidents']}</span>
+            <span class="stat-label">Incidents</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value">{summary['total_alerts']}</span>
+            <span class="stat-label">Alerts</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value">{len(summary['affected_hosts'])}</span>
+            <span class="stat-label">Hosts</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value">{len(summary['affected_users'])}</span>
+            <span class="stat-label">Users</span>
+        </div>
+    </div>
+    <ul class="meta">
+        <li><strong>Affected Hosts:</strong> {hosts}</li>
+        <li><strong>Affected Users:</strong> {users}</li>
+        <li><strong>Highest Severity:</strong>
+            <span class="severity severity-{highest}">{highest}</span>
+            {highest_alerts}
+        </li>
+    </ul>
+</div>
+"""
+
+
+def build_html_report(incidents, summary=None):
 
     generated = datetime.now(
         timezone.utc
     ).strftime("%Y-%m-%d %H:%M UTC")
+
+    if summary:
+        top_section = build_summary_section(summary)
+    else:
+        top_section = (
+            "<p class=\"total\"><strong>Total Incidents:</strong> "
+            f"{len(incidents)}</p>"
+        )
 
     cards = "\n".join(
         build_incident_card(number, incident)
@@ -168,7 +254,7 @@ def build_html_report(incidents):
 <body>
 <h1>Incident Report</h1>
 <p class="generated">Generated: {generated}</p>
-<p class="total"><strong>Total Incidents:</strong> {len(incidents)}</p>
+{top_section}
 {cards}
 </body>
 </html>
@@ -177,7 +263,8 @@ def build_html_report(incidents):
 
 def export_html_report(
     incidents,
-    output_path="reports/incident_report.html"
+    output_path="reports/incident_report.html",
+    summary=None
 ):
 
     os.makedirs(
@@ -191,7 +278,10 @@ def export_html_report(
         encoding="utf-8"
     ) as file:
         file.write(
-            build_html_report(incidents)
+            build_html_report(
+                incidents,
+                summary
+            )
         )
 
     return output_path
