@@ -16,7 +16,8 @@ def index():
         "index.html",
         app_name=APP_NAME,
         summary=results["summary"],
-        event_count=len(results["events"])
+        event_count=len(results["events"]),
+        alerts=results["alerts"]
     )
 
 

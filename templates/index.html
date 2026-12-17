@@ -30,4 +30,43 @@
     </div>
 </section>
 
+<section class="panel">
+    <h2>Alerts</h2>
+
+    {% if alerts %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Severity</th>
+                <th>Alert Type</th>
+                <th>User</th>
+                <th>Host</th>
+                <th>MITRE Technique</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for alert in alerts %}
+            <tr>
+                <td>
+                    <span class="severity severity-{{ alert.severity }}">
+                        {{ alert.severity }}
+                    </span>
+                </td>
+                <td>{{ alert.type }}</td>
+                <td>{{ alert.user }}</td>
+                <td>{{ alert.host }}</td>
+                <td>
+                    <a href="https://attack.mitre.org/techniques/{{ alert.mitre | replace('.', '/') }}/" target="_blank" rel="noopener">
+                        {{ alert.mitre }}
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No alerts detected.</p>
+    {% endif %}
+</section>
+
 {% endblock %}

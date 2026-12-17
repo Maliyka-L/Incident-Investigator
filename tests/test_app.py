@@ -20,3 +20,12 @@ def test_home_page_title():
     response = get_home_page()
 
     assert b"Incident Investigator" in response.data
+
+
+def test_alert_table_shows_alerts():
+
+    response = get_home_page()
+
+    assert b"Alert Type" in response.data
+    assert b"Brute Force Login" in response.data
+    assert b"T1110" in response.data

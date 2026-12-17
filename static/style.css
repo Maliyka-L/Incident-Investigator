@@ -98,3 +98,35 @@ body {
 .severity-None {
     background: #475569;
 }
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #334155;
+}
+
+.data-table th {
+    color: #94a3b8;
+    font-weight: normal;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+}
+
+.data-table tbody tr:hover {
+    background: #273449;
+}
+
+a {
+    color: #60a5fa;
+}
+
+.empty {
+    color: #94a3b8;
+}
