@@ -58,6 +58,10 @@ from reports.executive_summary import (
     build_executive_summary
 )
 
+from reports.ioc_extraction import (
+    extract_iocs
+)
+
 from reports.csv_export import (
     export_timeline_to_csv
 )
@@ -159,14 +163,21 @@ def main():
         alerts
     )
 
+    iocs = extract_iocs(
+        alerts,
+        normalised_events
+    )
+
     report_path = export_markdown_report(
         incidents,
-        summary=summary
+        summary=summary,
+        iocs=iocs
     )
 
     html_report_path = export_html_report(
         incidents,
-        summary=summary
+        summary=summary,
+        iocs=iocs
     )
 
     correlated_incidents = correlate_incidents(

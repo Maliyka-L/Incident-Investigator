@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from html import escape
 
 from reports.markdown_report import get_alert_details
+from reports.ioc_extraction import IOC_TYPES
 
 
 CSS = """
@@ -115,6 +116,12 @@ th {
 .stat-label {
     color: #616e7c;
 }
+
+code {
+    background: #f0f2f5;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
 """
 
 
@@ -220,7 +227,43 @@ def build_summary_section(summary):
 """
 
 
-def build_html_report(incidents, summary=None):
+def build_ioc_section(iocs):
+
+    rows = []
+
+    for key, label in IOC_TYPES:
+
+        values = iocs.get(key, [])
+
+        if values:
+            cell = ", ".join(
+                f"<code>{escape(value)}</code>"
+                for value in values
+            )
+        else:
+            cell = "None found"
+
+        rows.append(
+            f"<tr><th>{label}</th><td>{cell}</td></tr>"
+        )
+
+    rows_html = "".join(rows)
+
+    return f"""
+<div class="card">
+    <h2>Indicators of Compromise</h2>
+    <table>
+        {rows_html}
+    </table>
+</div>
+"""
+
+
+def build_html_report(
+    incidents,
+    summary=None,
+    iocs=None
+):
 
     generated = datetime.now(
         timezone.utc
@@ -233,6 +276,11 @@ def build_html_report(incidents, summary=None):
             "<p class=\"total\"><strong>Total Incidents:</strong> "
             f"{len(incidents)}</p>"
         )
+
+    if iocs:
+        ioc_section = build_ioc_section(iocs)
+    else:
+        ioc_section = ""
 
     cards = "\n".join(
         build_incident_card(number, incident)
@@ -255,6 +303,7 @@ def build_html_report(incidents, summary=None):
 <h1>Incident Report</h1>
 <p class="generated">Generated: {generated}</p>
 {top_section}
+{ioc_section}
 {cards}
 </body>
 </html>
@@ -264,7 +313,8 @@ def build_html_report(incidents, summary=None):
 def export_html_report(
     incidents,
     output_path="reports/incident_report.html",
-    summary=None
+    summary=None,
+    iocs=None
 ):
 
     os.makedirs(
@@ -280,7 +330,8 @@ def export_html_report(
         file.write(
             build_html_report(
                 incidents,
-                summary
+                summary,
+                iocs
             )
         )
 

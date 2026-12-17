@@ -1,6 +1,8 @@
 import os
 from datetime import datetime, timezone
 
+from reports.ioc_extraction import IOC_TYPES
+
 
 def get_alert_details(alert):
 
@@ -50,7 +52,38 @@ def build_summary_lines(summary):
     ]
 
 
-def build_markdown_report(incidents, summary=None):
+def build_ioc_lines(iocs):
+
+    lines = [
+        "## Indicators of Compromise",
+        ""
+    ]
+
+    for key, label in IOC_TYPES:
+
+        values = iocs.get(key, [])
+
+        lines.append(f"**{label}:**")
+        lines.append("")
+
+        if values:
+            lines.extend(
+                f"- `{value}`"
+                for value in values
+            )
+        else:
+            lines.append("- None found")
+
+        lines.append("")
+
+    return lines
+
+
+def build_markdown_report(
+    incidents,
+    summary=None,
+    iocs=None
+):
 
     generated = datetime.now(
         timezone.utc
@@ -72,6 +105,11 @@ def build_markdown_report(incidents, summary=None):
             f"**Total Incidents:** {len(incidents)}",
             ""
         ])
+
+    if iocs:
+        lines.extend(
+            build_ioc_lines(iocs)
+        )
 
     for number, incident in enumerate(
         incidents,
@@ -113,7 +151,8 @@ def build_markdown_report(incidents, summary=None):
 def export_markdown_report(
     incidents,
     output_path="reports/incident_report.md",
-    summary=None
+    summary=None,
+    iocs=None
 ):
 
     os.makedirs(
@@ -129,7 +168,8 @@ def export_markdown_report(
         file.write(
             build_markdown_report(
                 incidents,
-                summary
+                summary,
+                iocs
             )
         )
 
