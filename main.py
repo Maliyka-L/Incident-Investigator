@@ -1,49 +1,12 @@
-from parser.json_loader import load_json_events
-from parser.normaliser import normalise_event
-
 from parser.statistics import (
     get_event_id_counts,
     get_top_users,
     get_top_hosts
 )
 
-from detections.brute_force import detect_brute_force
-from detections.login_after_bruteforce import detect_login_after_bruteforce
-from detections.new_user_account import detect_new_user_account
-from detections.admin_group_addition import (
-    detect_admin_group_addition
-)
-from detections.suspicious_powershell import (
-    detect_suspicious_powershell
-)
-from detections.office_shell_spawn import (
-    detect_office_shell_spawn
-)
-from detections.service_installation import (
-    detect_service_installation
-)
-from detections.scheduled_task_creation import (
-    detect_scheduled_task_creation
-)
-from detections.security_log_cleared import (
-    detect_security_log_cleared
-)
-from detections.credential_dumping import (
-    detect_credential_dumping
-)
-
-from timeline.timeline_builder import (
-    build_timeline
-)
-
 from timeline.timeline_filter import (
     filter_by_user,
     filter_by_host
-)
-
-from timeline.incident_grouping import (
-    group_incidents,
-    correlate_incidents
 )
 
 from reports.markdown_report import (
@@ -54,33 +17,24 @@ from reports.html_report import (
     export_html_report
 )
 
-from reports.executive_summary import (
-    build_executive_summary
-)
-
-from reports.ioc_extraction import (
-    extract_iocs
-)
-
 from reports.csv_export import (
     export_timeline_to_csv
 )
 
+from pipeline import run_analysis
+
 
 def main():
 
-    events = load_json_events(
-        "data/samples/sample_events.json"
-    )
+    results = run_analysis()
 
-    normalised_events = [
-        normalise_event(event)
-        for event in events
-    ]
-
-    timeline = build_timeline(
-        normalised_events
-    )
+    normalised_events = results["events"]
+    timeline = results["timeline"]
+    alerts = results["alerts"]
+    incidents = results["incidents"]
+    correlated_incidents = results["correlated_incidents"]
+    summary = results["summary"]
+    iocs = results["iocs"]
 
     export_timeline_to_csv(
         timeline
@@ -96,78 +50,6 @@ def main():
         "WORKSTATION01"
     )
 
-    alerts = detect_brute_force(
-        normalised_events
-    )
-
-    alerts.extend(
-        detect_login_after_bruteforce(
-            normalised_events
-        )
-    )
-
-    alerts.extend(
-        detect_new_user_account(
-            normalised_events
-        )
-    )
-
-    alerts.extend(
-        detect_admin_group_addition(
-            normalised_events
-        )
-    )
-
-    alerts.extend(
-        detect_suspicious_powershell(
-            normalised_events
-        )
-    )
-
-    alerts.extend(
-        detect_office_shell_spawn(
-            normalised_events
-        )
-    )
-
-    alerts.extend(
-        detect_service_installation(
-            normalised_events
-        )
-    )
-
-    alerts.extend(
-        detect_scheduled_task_creation(
-            normalised_events
-        )
-    )
-
-    alerts.extend(
-        detect_security_log_cleared(
-            normalised_events
-        )
-    )
-
-    alerts.extend(
-        detect_credential_dumping(
-            normalised_events
-        )
-    )
-
-    incidents = group_incidents(
-        alerts
-    )
-
-    summary = build_executive_summary(
-        incidents,
-        alerts
-    )
-
-    iocs = extract_iocs(
-        alerts,
-        normalised_events
-    )
-
     report_path = export_markdown_report(
         incidents,
         summary=summary,
@@ -178,10 +60,6 @@ def main():
         incidents,
         summary=summary,
         iocs=iocs
-    )
-
-    correlated_incidents = correlate_incidents(
-        incidents
     )
 
     print(f"Loaded {len(normalised_events)} events\n")

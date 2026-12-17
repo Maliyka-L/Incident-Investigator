@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="panel">
+    <h2>Overview</h2>
+    <p>{{ summary.overview }}</p>
+
+    <div class="stats">
+        <div class="stat">
+            <span class="stat-value">{{ event_count }}</span>
+            <span class="stat-label">Events</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value">{{ summary.total_alerts }}</span>
+            <span class="stat-label">Alerts</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value">{{ summary.total_incidents }}</span>
+            <span class="stat-label">Incidents</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value">
+                <span class="severity severity-{{ summary.highest_severity }}">
+                    {{ summary.highest_severity }}
+                </span>
+            </span>
+            <span class="stat-label">Highest Severity</span>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
