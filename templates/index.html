@@ -31,6 +31,35 @@
 </section>
 
 <section class="panel">
+    <h2>Incidents</h2>
+
+    {% if incident_cards %}
+    <div class="card-grid">
+        {% for card in incident_cards %}
+        <div class="incident-card border-{{ card.severity }}">
+            <div class="incident-card-header">
+                <h3>Incident {{ loop.index }}</h3>
+                <span class="severity severity-{{ card.severity }}">
+                    {{ card.severity }}
+                </span>
+            </div>
+            <p><strong>Host:</strong> {{ card.host }}</p>
+            <p><strong>User:</strong> {{ card.user }}</p>
+            <p><strong>Alert Count:</strong> {{ card.alert_count }}</p>
+            <ul class="alert-list">
+                {% for alert_type in card.alert_types %}
+                <li>{{ alert_type }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">No incidents found.</p>
+    {% endif %}
+</section>
+
+<section class="panel">
     <h2>Alerts</h2>
 
     {% if alerts %}

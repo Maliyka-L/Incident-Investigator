@@ -2,6 +2,7 @@ from flask import Flask, render_template
 
 from config import APP_NAME
 from pipeline import run_analysis
+from dashboard.incident_cards import build_incident_cards
 
 
 app = Flask(__name__)
@@ -17,7 +18,10 @@ def index():
         app_name=APP_NAME,
         summary=results["summary"],
         event_count=len(results["events"]),
-        alerts=results["alerts"]
+        alerts=results["alerts"],
+        incident_cards=build_incident_cards(
+            results["incidents"]
+        )
     )
 
 

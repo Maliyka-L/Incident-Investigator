@@ -29,3 +29,11 @@ def test_alert_table_shows_alerts():
     assert b"Alert Type" in response.data
     assert b"Brute Force Login" in response.data
     assert b"T1110" in response.data
+
+
+def test_incident_cards_shown():
+
+    response = get_home_page()
+
+    assert b"incident-card" in response.data
+    assert b"Alert Count" in response.data
