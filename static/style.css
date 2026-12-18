@@ -199,3 +199,8 @@ a {
     font-family: Consolas, "Courier New", monospace;
     white-space: nowrap;
 }
+
+.chart-container {
+    position: relative;
+    height: 360px;
+}

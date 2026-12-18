@@ -98,6 +98,18 @@
     {% endif %}
 </section>
 
+<section class="panel" id="mitre">
+    <h2>MITRE ATT&amp;CK Techniques</h2>
+
+    {% if mitre_counts %}
+    <div class="chart-container">
+        <canvas id="mitreChart"></canvas>
+    </div>
+    {% else %}
+    <p class="empty">No MITRE techniques detected.</p>
+    {% endif %}
+</section>
+
 <section class="panel" id="timeline">
     <h2>Investigation Timeline</h2>
 
@@ -129,4 +141,54 @@
     {% endif %}
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+{% if mitre_counts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+    const mitreCounts = {{ mitre_counts | tojson }};
+
+    new Chart(document.getElementById("mitreChart"), {
+        type: "bar",
+        data: {
+            labels: mitreCounts.map(item => item.technique + " " + item.name),
+            datasets: [{
+                label: "Alerts",
+                data: mitreCounts.map(item => item.count),
+                backgroundColor: "#60a5fa"
+            }]
+        },
+        options: {
+            indexAxis: "y",
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0,
+                        color: "#cbd5e1"
+                    },
+                    grid: {
+                        color: "#334155"
+                    }
+                },
+                y: {
+                    ticks: {
+                        color: "#cbd5e1"
+                    },
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endif %}
 {% endblock %}

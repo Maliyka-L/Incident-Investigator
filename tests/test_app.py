@@ -45,3 +45,11 @@ def test_timeline_section_shown():
 
     assert b"Investigation Timeline" in response.data
     assert b"2026-11-01 09:15:00" in response.data
+
+
+def test_mitre_chart_shown():
+
+    response = get_home_page()
+
+    assert b"mitreChart" in response.data
+    assert b"T1003.001" in response.data

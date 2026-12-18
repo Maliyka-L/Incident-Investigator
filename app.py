@@ -3,6 +3,7 @@ from flask import Flask, render_template
 from config import APP_NAME
 from pipeline import run_analysis
 from dashboard.incident_cards import build_incident_cards
+from dashboard.mitre_chart import get_mitre_counts
 
 
 app = Flask(__name__)
@@ -22,7 +23,10 @@ def index():
         incident_cards=build_incident_cards(
             results["incidents"]
         ),
-        timeline=results["timeline"]
+        timeline=results["timeline"],
+        mitre_counts=get_mitre_counts(
+            results["alerts"]
+        )
     )
 
 
