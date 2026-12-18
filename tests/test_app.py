@@ -37,3 +37,11 @@ def test_incident_cards_shown():
 
     assert b"incident-card" in response.data
     assert b"Alert Count" in response.data
+
+
+def test_timeline_section_shown():
+
+    response = get_home_page()
+
+    assert b"Investigation Timeline" in response.data
+    assert b"2026-11-01 09:15:00" in response.data

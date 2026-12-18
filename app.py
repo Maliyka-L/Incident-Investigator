@@ -21,7 +21,8 @@ def index():
         alerts=results["alerts"],
         incident_cards=build_incident_cards(
             results["incidents"]
-        )
+        ),
+        timeline=results["timeline"]
     )
 
 

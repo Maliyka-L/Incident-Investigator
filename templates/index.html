@@ -2,7 +2,7 @@
 
 {% block content %}
 
-<section class="panel">
+<section class="panel" id="overview">
     <h2>Overview</h2>
     <p>{{ summary.overview }}</p>
 
@@ -30,7 +30,7 @@
     </div>
 </section>
 
-<section class="panel">
+<section class="panel" id="incidents">
     <h2>Incidents</h2>
 
     {% if incident_cards %}
@@ -59,7 +59,7 @@
     {% endif %}
 </section>
 
-<section class="panel">
+<section class="panel" id="alerts">
     <h2>Alerts</h2>
 
     {% if alerts %}
@@ -95,6 +95,37 @@
     </table>
     {% else %}
     <p class="empty">No alerts detected.</p>
+    {% endif %}
+</section>
+
+<section class="panel" id="timeline">
+    <h2>Investigation Timeline</h2>
+
+    {% if timeline %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Event ID</th>
+                <th>Event Type</th>
+                <th>User</th>
+                <th>Host</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for event in timeline %}
+            <tr>
+                <td class="timestamp">{{ event.timestamp | replace('T', ' ') }}</td>
+                <td>{{ event.event_id }}</td>
+                <td>{{ event.event_type }}</td>
+                <td>{{ event.user }}</td>
+                <td>{{ event.host }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No events to show.</p>
     {% endif %}
 </section>
 
