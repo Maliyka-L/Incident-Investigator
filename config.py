@@ -12,3 +12,5 @@ ALERT_SEVERITIES = {
     "HIGH": 3,
     "CRITICAL": 4
 }
+
+ANONYMISE_DATA = False

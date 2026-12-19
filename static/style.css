@@ -245,3 +245,12 @@ a {
 .clear-link {
     padding: 9px 4px;
 }
+
+.badge {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #7c3aed;
+    color: #ffffff;
+}

@@ -1,3 +1,7 @@
+import argparse
+
+from config import ANONYMISE_DATA
+
 from parser.statistics import (
     get_event_id_counts,
     get_top_users,
@@ -24,9 +28,45 @@ from reports.csv_export import (
 from pipeline import run_analysis
 
 
+FOCUS_USER = "backup_admin"
+FOCUS_HOST = "WORKSTATION01"
+
+
+def parse_arguments():
+
+    arg_parser = argparse.ArgumentParser(
+        description="Incident Investigator"
+    )
+
+    arg_parser.add_argument(
+        "--anonymise",
+        action="store_true",
+        help="Replace usernames, hostnames and IP addresses before analysis"
+    )
+
+    return arg_parser.parse_args()
+
+
 def main():
 
-    results = run_analysis()
+    args = parse_arguments()
+
+    anonymise = args.anonymise or ANONYMISE_DATA
+
+    results = run_analysis(
+        anonymise=anonymise
+    )
+
+    anonymiser = results["anonymiser"]
+
+    focus_user = FOCUS_USER
+    focus_host = FOCUS_HOST
+    suffix = ""
+
+    if anonymiser:
+        focus_user = anonymiser.lookup("user", FOCUS_USER)
+        focus_host = anonymiser.lookup("host", FOCUS_HOST)
+        suffix = "_anonymised"
 
     normalised_events = results["events"]
     timeline = results["timeline"]
@@ -36,33 +76,41 @@ def main():
     summary = results["summary"]
     iocs = results["iocs"]
 
+    csv_path = f"timeline{suffix}.csv"
+
     export_timeline_to_csv(
-        timeline
+        timeline,
+        csv_path
     )
 
     user_timeline = filter_by_user(
         timeline,
-        "backup_admin"
+        focus_user
     )
 
     host_timeline = filter_by_host(
         timeline,
-        "WORKSTATION01"
+        focus_host
     )
 
     report_path = export_markdown_report(
         incidents,
+        f"reports/incident_report{suffix}.md",
         summary=summary,
         iocs=iocs
     )
 
     html_report_path = export_html_report(
         incidents,
+        f"reports/incident_report{suffix}.html",
         summary=summary,
         iocs=iocs
     )
 
     print(f"Loaded {len(normalised_events)} events\n")
+
+    if anonymiser:
+        print("Anonymisation: ON (usernames, hostnames and IPs replaced)\n")
 
     print("Executive Summary")
     print("-" * 20)
@@ -192,7 +240,7 @@ def main():
             f"{event['user']}"
         )
 
-    print("\nTimeline For User: backup_admin")
+    print(f"\nTimeline For User: {focus_user}")
     print("-" * 30)
 
     for event in user_timeline:
@@ -201,7 +249,7 @@ def main():
             f"{event['event_type']}"
         )
 
-    print("\nTimeline For Host: WORKSTATION01")
+    print(f"\nTimeline For Host: {focus_host}")
     print("-" * 30)
 
     for event in host_timeline:
@@ -212,7 +260,7 @@ def main():
         )
 
     print(
-        "\nTimeline exported to timeline.csv"
+        f"\nTimeline exported to {csv_path}"
     )
 
     print(

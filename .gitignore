@@ -32,3 +32,6 @@ reports/*.md
 reports/*.html
 reports/*.txt
 reports/*.png
+
+# Anonymised exports
+*_anonymised.csv

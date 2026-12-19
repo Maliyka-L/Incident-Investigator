@@ -10,6 +10,9 @@
     <header class="topbar">
         <h1>{{ app_name }}</h1>
         <span class="subtitle">Windows Event Log Investigation Dashboard</span>
+        {% if anonymised %}
+        <span class="badge">Anonymised</span>
+        {% endif %}
         <nav class="nav">
             <a href="#overview">Overview</a>
             <a href="#incidents">Incidents</a>

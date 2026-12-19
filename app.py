@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request
 
-from config import APP_NAME
+from config import APP_NAME, ANONYMISE_DATA
 from pipeline import run_analysis
 from timeline.incident_grouping import group_incidents
 from reports.executive_summary import build_executive_summary
@@ -19,7 +19,9 @@ app = Flask(__name__)
 @app.route("/")
 def index():
 
-    results = run_analysis()
+    results = run_analysis(
+        anonymise=ANONYMISE_DATA
+    )
 
     filters = {
         "user": request.args.get("user", ""),
@@ -47,6 +49,7 @@ def index():
     return render_template(
         "index.html",
         app_name=APP_NAME,
+        anonymised=ANONYMISE_DATA,
         filters=filters,
         filter_options=get_filter_options(
             results["events"]

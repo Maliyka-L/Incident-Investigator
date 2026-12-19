@@ -2,6 +2,7 @@ import os
 
 from parser.json_loader import load_json_events
 from parser.normaliser import normalise_event
+from parser.anonymiser import anonymise_events
 
 from detections.brute_force import detect_brute_force
 from detections.login_after_bruteforce import detect_login_after_bruteforce
@@ -112,7 +113,10 @@ def analyse_events(normalised_events):
     }
 
 
-def run_analysis(events_path=DEFAULT_EVENTS_PATH):
+def run_analysis(
+    events_path=DEFAULT_EVENTS_PATH,
+    anonymise=False
+):
 
     events = load_json_events(
         events_path
@@ -123,6 +127,17 @@ def run_analysis(events_path=DEFAULT_EVENTS_PATH):
         for event in events
     ]
 
-    return analyse_events(
+    anonymiser = None
+
+    if anonymise:
+        normalised_events, anonymiser = anonymise_events(
+            normalised_events
+        )
+
+    results = analyse_events(
         normalised_events
     )
+
+    results["anonymiser"] = anonymiser
+
+    return results
