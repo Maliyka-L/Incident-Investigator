@@ -25,6 +25,10 @@ from reports.csv_export import (
     export_timeline_to_csv
 )
 
+from reports.siem_export import (
+    export_siem_alerts
+)
+
 from pipeline import run_analysis
 
 
@@ -105,6 +109,11 @@ def main():
         f"reports/incident_report{suffix}.html",
         summary=summary,
         iocs=iocs
+    )
+
+    siem_path = export_siem_alerts(
+        alerts,
+        f"reports/siem_alerts{suffix}.json"
     )
 
     print(f"Loaded {len(normalised_events)} events\n")
@@ -269,6 +278,10 @@ def main():
 
     print(
         f"HTML report exported to {html_report_path}"
+    )
+
+    print(
+        f"SIEM alerts exported to {siem_path}"
     )
 
 
